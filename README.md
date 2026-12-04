@@ -1,1 +1,0 @@
-# qauipti-baiqa

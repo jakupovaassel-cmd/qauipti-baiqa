@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="kk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Монтажшы жолы · Қауіпті байқа</title>
+<style>
+@font-face{font-family:Nunito;src:url("nunito.ttf") format("truetype");font-weight:200 1000;font-style:normal;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#101d2f;color:#f4f7fc;font:17px/1.5 Nunito,system-ui,sans-serif}main{max-width:850px;margin:auto;padding:20px 16px 48px}a{color:#9ddfff}h1{font-size:clamp(34px,7vw,64px);line-height:1;margin:.35em 0}h2{margin:0 0 8px}header{padding:18px 0}article{background:#1b2c43;border:1px solid #3d5876;padding:clamp(16px,4vw,28px);border-radius:20px;margin-top:15px}ol{display:flex;list-style:none;gap:7px;padding:0}li{flex:1;text-align:center;padding:8px 0;background:#283c57;border-radius:9px;font-weight:750}li[aria-current]{background:#ffd66d;color:#172235}li.done{background:#105c4c;color:white}button,input{font:inherit;border-radius:9px;padding:10px 14px}button{background:#ffd66d;color:#182337;font-weight:700;border:0;cursor:pointer;margin:4px 0}button.secondary{background:#d7efff}button:disabled{opacity:.55;cursor:default}input{max-width:100%;background:white;border:1px solid #7d98b4}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6de5c7;outline-offset:3px}.scene{position:relative;margin:12px 0}.scene img{width:100%;height:auto;display:block;border-radius:10px}.scene button{position:absolute;margin:0;padding:0;min-width:0;background:transparent;color:#141f30}.scene button.hit{border:3px solid #61ffbc;background:#173d3099;color:white}.scene button.hit::after{content:'✓';font-size:28px}.choice{display:block;width:100%;text-align:left}.status{min-height:1.6em}.good{color:#94f2c8}.oops{color:#ffd68b}.cert{background:#fff7d9;color:#222f48;border:5px double #9c762f;text-align:center}.cert h2{font-size:clamp(28px,6vw,48px)}[hidden]{display:none!important}@media print{body{background:white}main>:not(#certificate),#certificate button{display:none!important}.cert{margin:1cm;color:#222}}
+
+body{background:#ecfbff;color:#123a4e}a{color:#086680}
+header{padding:26px 20px;background:linear-gradient(115deg,#bcf5ef,#e4f9ff 68%,#fff0b2);border-radius:20px;border-bottom:5px solid #ffca56}
+article{background:white;border-color:#ade4e8}li{background:#d2f6f3;color:#12656a}li[aria-current]{background:#ffcf55}li.done{background:#087e69;color:white}
+.scene{border:6px solid #21aeaa;outline:2px solid #ffca56;border-radius:13px;background:#d8f5f4;min-height:20px}.scene:empty{display:none}
+.good{color:#08624e}.oops{color:#963d1b}.meter{display:flex;gap:10px;flex-wrap:wrap}.meter span{background:#ddf7f5;padding:4px 12px;border-radius:20px;font-weight:750}
+.ornament{display:block;width:100%;height:20px;margin:8px 0;color:#128d88}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}video{display:block;width:100%;border-radius:12px;background:#d2f6f3;margin:12px 0}
+
+.master{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#e5fbf1;padding:12px 16px}.master strong{color:#086651}
+#bar{grid-column:1/-1;height:10px;border-radius:99px;background:#bedfd6;overflow:hidden}#fill{height:100%;width:0;background:linear-gradient(90deg,#0c8e74,#eab648);transition:width .35s ease-out}
+dialog{color:#123a4e;width:min(92vw,520px);border:1px solid #76c8c5;border-radius:18px;padding:22px;box-shadow:0 18px 50px #123a4e44}dialog::backdrop{background:#0627379c}.instruction-label{font-size:.9em;color:#49677b}.intro-icons{display:flex;gap:8px;margin:16px 0}.intro-icons span{display:grid;place-items:center;width:45px;height:45px;background:#d6f8ee;border-radius:12px;animation:appear .48s both}.intro-icons span:nth-child(2){animation-delay:.08s}.intro-icons span:nth-child(3){animation-delay:.16s}.intro-icons span:nth-child(4){animation-delay:.24s}.intro-icons span:nth-child(5){animation-delay:.32s}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.intro-icons span{animation:none}#fill{transition:none}}
+.team{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center 35%;border-radius:14px;margin-top:16px}.scene button.hinted:not(.hit){outline:3px dashed #ffcb38;background:#ffd66d44}.scene button.hinted.hit{outline:0}.reading p{margin:0 0 .8em}.reading strong{font-weight:800}
+.mascot{width:108px;height:auto;object-fit:contain}
+.mascot-welcome{display:block;margin:4px auto 10px;animation:mascot-hop .65s ease-out}
+.mascot-route{position:relative;height:47px;margin-top:14px;pointer-events:none}
+.mascot-route .mascot{width:59px;position:absolute;bottom:0;left:var(--mascot-position,10%);transform:translateX(-50%);transition:left .55s cubic-bezier(.2,.85,.3,1)}
+.mascot-award{display:block;margin:0 auto;animation:mascot-hop .65s ease-out}
+@keyframes mascot-hop{0%,100%{translate:0 0}40%{translate:0 -11px}70%{translate:0 2px}}
+@media(prefers-reduced-motion:reduce){.mascot,.mascot-route .mascot{animation:none;transition:none}}
+
+:root{color-scheme:dark;--blue:#0065ca;--panel:#0958a9;--field:#064c98;--sky:#62d1ff;--paper:#fff;--light:#e6f5ff;--ink:#07458d}
+body{background:var(--blue);color:var(--paper)}
+main{max-width:720px;padding:24px clamp(18px,5vw,32px) 48px}
+a{color:var(--paper)}
+.game-header{padding:0;background:none;border:0}
+.wordmark{font-weight:800;font-size:.88rem;letter-spacing:.05em;margin:0 0 16px}
+.game-header h1{font-size:clamp(35px,8vw,66px);letter-spacing:-.04em;margin:16px 0 8px}
+.hero{position:relative;overflow:hidden;display:grid;place-items:center;min-height:clamp(153px,42vw,250px);border-radius:28px;background:var(--panel)}
+.hero .mascot{z-index:1;width:clamp(138px,39vw,240px);margin:0}
+.bubble{position:absolute;display:block;border-radius:50%;background:#65b9ff}
+.bubble-one{width:36px;height:36px;left:7%;top:11%}
+.bubble-two{width:61px;height:61px;right:9%;top:12%}
+.bubble-three{width:31px;height:31px;right:6%;bottom:16%}
+article{background:var(--panel);border-color:#5fa5ec;border-radius:22px}
+.welcome{padding:0;border:0;margin-top:8px;background:none}
+.welcome h2{font-size:clamp(17px,4.6vw,24px);font-weight:500;color:var(--light)}
+#startForm{display:grid;gap:9px;margin-top:22px}
+#startForm label{font-weight:750;font-size:.9rem}
+#startForm input{width:100%;min-height:48px}
+#startForm button{width:100%;min-height:56px;margin:3px 0 0;font-size:1.1rem}
+input{background:var(--field);color:var(--paper);border-color:#78bbfd;border-radius:13px}
+input::placeholder{color:#d4eaff;opacity:1}
+button,.replay{background:var(--paper);color:var(--ink);border-radius:15px}
+button.secondary{background:#cdeaff;color:#07366c}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#fce99a}
+.team{max-height:210px;margin-top:22px;border-radius:22px}
+.master{background:var(--panel);color:var(--paper)}
+.master strong{color:var(--paper)}
+#bar{background:#559de4}
+#fill{background:linear-gradient(90deg,#8de4ff,#e0faff)}
+#map li{background:var(--panel);color:var(--light)}
+#map li[aria-current]{background:var(--paper);color:var(--ink)}
+#map li.done{background:#abe7ff;color:#063674}
+.scene{border-color:var(--sky);outline:0;background:var(--field)}
+.meter span{background:#cdeaff;color:#07366c}
+.good{color:#e5fffa}
+.oops{color:#fff0c5}
+dialog,.cert{color:#10305b;background:#f5faff;border-color:#83c8ff}
+dialog button,.cert #print{background:var(--blue);color:var(--paper)}
+.cert input{background:#fff;color:#10305b}
+.replay{display:inline-block;padding:10px 14px;font-weight:750;text-decoration:none}
+@media print{.cert .replay{display:none}}
+
+.reaction{display:flex;align-items:center;gap:9px;margin-top:12px}.reaction img{object-fit:contain;flex:none}.reaction .status{min-height:0;margin:0;background:#eaf7ff;color:#10305b;padding:7px 12px;border-radius:12px}
+.findings ol{display:grid;gap:10px;padding-left:24px;list-style:decimal}.findings li{background:none;text-align:left;padding:0;color:inherit;font-weight:400}.findings li strong{display:block}.findings h3{margin:12px 0 4px}.findings{font-size:.91rem}
+dialog{max-height:85dvh;overflow:auto}.award-hero{width:max-content;display:flex;align-items:center;gap:6px;margin:auto}.award-hero span{font-size:2.6rem;animation:mascot-hop .7s ease-out}.share-caption{margin-top:18px;padding:9px 12px;background:#e7f4ff;border-radius:14px}.share-caption p{margin:4px 0}
+@media(prefers-reduced-motion:reduce){.award-hero span{animation:none}}
+@media print{.share-caption{display:none}}
+.cert{background:#fff;border:4px solid #83c8ff}.award-hero{width:100%;justify-content:center;background:#0958a9;border-radius:18px;padding:10px;color:#fff}.cert .replay{background:#e7f4ff}.start-hearts{filter:drop-shadow(0 1px 1px #0958a9)}.pdf-link{display:inline-block;padding:10px 14px;font-weight:750;border-radius:15px;text-decoration:none}.pdf-link[aria-disabled="true"]{opacity:.6}#openPDF{background:#e7f4ff;color:#10305b}#pdfStatus:empty{display:none}@media print{.pdf-link{display:none}}
+:root{--blue:#075fca;--panel:#0954b1;--field:#0954b1}
+main{max-width:620px}
+.game-header h1{margin-top:22px;font-weight:900}
+[data-screen="playing"] .wordmark,[data-screen="final"] .game-header h1,[data-screen="final"] #master,[data-screen="final"] #map{display:none}
+[data-screen="playing"] .game-header h1{font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.welcome .hero{background:none;min-height:160px;padding:12px}
+.welcome .hero .mascot{width:clamp(156px,42vw,210px)}
+.welcome h2{text-align:center;color:white;font-size:1.8rem;font-weight:900;margin:2px 0}
+.welcome-copy{text-align:center;margin:0;color:#e5f3ff}
+#startForm{margin-top:32px}
+.master,#play{border:0}
+#play{background:none;padding:5px 0 0}
+#play h2{letter-spacing:-.025em;line-height:1.15;font-weight:900}
+.meter{justify-content:space-between}.meter span{background:var(--panel);color:#fff}
+.scene{border:0}.scene img{border-radius:16px}
+#hint{background:#fff;color:#123b72;width:100%}
+.cert{padding:0;margin-top:15px;background:none;border:0;color:#fff}
+.final-heading h2{font-size:clamp(37px,10vw,60px);margin:0;font-weight:900}
+.final-heading p{margin:2px 0 22px;color:#e5f3ff}
+.certificate-card{padding:12px 12px 22px;border-radius:25px;background:white;color:#103554}
+.award-hero{padding:0;overflow:hidden;background:#0954b1}
+.award-hero img{width:100%;height:auto;margin:0}
+.cert-label{font-weight:900;font-size:.78rem;color:var(--ink);margin:15px 0 0}
+.certificate-card h2{font-size:clamp(25px,7vw,47px);font-weight:900;margin:3px 0}
+.cert #name{display:block;width:100%;text-align:center;border:0;color:var(--blue);font-weight:900;font-size:1.2rem;padding:5px}
+#finalScore{font-weight:850;margin:8px 0 0}
+.certificate-actions{display:grid;gap:8px;margin-top:14px}
+.cert #print{background:white;color:#103554}
+.cert #shareAward{background:#a7e0ff;margin:0}
+.cert .replay,#openPDF{background:transparent;color:#fff}
+.share-footer{border-top:1px solid #67a4ef;margin:20px 14px 0;padding-top:12px}
+.share-footer button{background:transparent;color:#e5f3ff;font-size:.89rem}
+#shareStatus:empty,#awardStatus:empty{display:none}
+.visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media print{.cert{color:#103554}.certificate-actions,.share-footer{display:none}}
+</style>
+<main>
+
+<header class="game-header">
+  <p class="wordmark">ҚАЗАҚТЕЛЕКОМ</p>
+  <h1>Қауіпті байқа</h1>
+</header>
+<article id="welcome" class="welcome" hidden>
+  <div id="hero" class="hero"><img class="mascot mascot-welcome" src="mascot-gloves.webp" alt="" width="260" height="195"></div>
+  <h2>Сәлем!</h2>
+  <p class="welcome-copy">Ойынға қош келдің!</p>
+  <form id="startForm">
+    <label for="startName">Есімің</label>
+    <input id="startName" maxlength="60" autocomplete="name" placeholder="Есіміңді енгіз" required>
+    <button>Бастайық! <span aria-hidden="true" class="start-hearts">🤍🤍🤍</span></button>
+  </form>
+</article>
+<article id="master" class="master" hidden><strong>🏅 Қауіпсіздік шебері</strong><span id="score"></span><div id="bar" role="progressbar" aria-label="Қауіпсіздік шебері ұпайы" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><div id="fill"></div></div></article>
+<div id="mascotRoute" class="mascot-route" hidden><img id="routeMascot" class="mascot" src="mascot-gloves.webp" alt="" width="260" height="195"></div>
+<ol id="map" aria-label="Деңгейлер"></ol>
+<article id="play"><h2 id="title" tabindex="-1"></h2><div id="prompt" class="reading"></div><div class="meter" id="meter" hidden><span id="timer"></span><span id="count"></span></div><button id="beginLevel" hidden>Бастау</button><button id="retry" hidden>Қайта ойнау ↻</button><div id="scene" class="scene"></div><button id="hint" class="secondary" hidden>Көмек · −1 ұпай</button><div id="choices"></div><div id="reaction" class="reaction" hidden><img src="mascot-gloves.webp" alt="" width="40" height="32"><p id="status" class="status" role="status"></p></div></article>
+<dialog id="review" aria-labelledby="reviewTitle"><h2 id="reviewTitle"></h2><div id="reviewFindings" class="findings" hidden><h3>Нені байқадың?</h3><ol id="findings"></ol></div><div id="reviewText" class="reading"></div><p id="instructionLabel" class="instruction-label"></p><button id="next">Келесі деңгей →</button></dialog>
+<article id="certificate" class="cert" hidden>
+  <div class="final-heading"><h2>Жарайсың!</h2><p>Бес деңгейді де аяқтадың.</p></div>
+  <div class="certificate-card">
+    <div class="award-hero"><img id="awardMascot" class="mascot mascot-award" src="mascot-trophy.webp" alt="Кейіпкер қолында алтын кубок ұстап тұр" width="690" height="179"></div>
+    <p class="cert-label">ОЙЫН СЕРТИФИКАТЫ</p>
+    <h2>Қауіпсіздік шебері</h2>
+    <label for="name" class="visually-hidden">Есімің</label>
+    <input id="name" maxlength="60" autocomplete="name">
+    <p id="awardName" hidden></p>
+    <p id="finalScore"></p>
+  </div>
+  <div class="certificate-actions">
+    <a id="print" class="pdf-link" download="Qauipsizdik-sheberi.pdf" aria-disabled="true">PDF жүктеп алу</a>
+    <a id="openPDF" class="pdf-link" target="_blank" rel="noopener" hidden>PDF ашу ↗</a>
+    <button id="shareAward" class="secondary">Мәртебеге қою</button>
+    <a class="replay" href="./?start=new">Қайта ойнау</a>
+  </div>
+  <p id="awardCaption" hidden>Мен «Қауіпті байқа» ойынының бес деңгейінен өттім. Сен де байқап көр!</p>
+  <p id="pdfStatus" role="status"></p><p id="awardStatus" role="status"></p>
+  <footer class="share-footer"><button id="share">Досыңа жібер!</button><p id="shareStatus" role="status"></p></footer>
+</article>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const levels=[
+  {
+    "icon": "📘",
+    "title": "Жалпы қауіпсіздік талаптары",
+    "summary": "**Нұсқаулықты біл. Талаптарды орында.**\n\nЖұмысқа кіріспес бұрын тәуекелді бағала. Жағдай өзгерсе, оны қайта бағала. Бұл — жарақаттың алдын алудың алғашқы қадамы.",
+    "hazards": [
+      [
+        [
+          2.47,
+          48.54,
+          46.61,
+          32.23
+        ],
+        "Нұсқаулық жабық, ал жұмысты бастар алдындағы тексеру парағы толтырылмаған."
+      ],
+      [
+        [
+          64.39,
+          23.24,
+          21.29,
+          41.02
+        ],
+        "Жұмыскер арнаулы жұмыс киімін кимеген."
+      ]
+    ]
+  },
+  {
+    "icon": "🪜",
+    "title": "Биіктіктегі жұмыс",
+    "summary": "Биіктікте жұмыс істеуге кіріспес бұрын **сатының жарамдылығын тексер** және **каскаңды ки**.\n\nҚұралдарыңды белдікке бекітілген сөмкеге сал.",
+    "hazards": [
+      [
+        [
+          46.29,
+          82.91,
+          21.74,
+          8.98
+        ],
+        "Сатының төменгі басқышы майысқан."
+      ],
+      [
+        [
+          64.32,
+          1.86,
+          6.05,
+          8.69
+        ],
+        "Биікте жұмыс істеп тұрған жұмыскер каска кимеген."
+      ],
+      [
+        [
+          61.91,
+          56.93,
+          7.62,
+          5.37
+        ],
+        "Қысқыш сатының басқышында қалып қойған."
+      ]
+    ]
+  },
+  {
+    "icon": "🚧",
+    "title": "Автомұнарада жұмыс істеу",
+    "summary": "Көтерілмес бұрын **тіреулердің дұрыс орнатылғанын** және жұмыс аймағында бөгде адам жоқ екенін тексер.\n\n**Аспа бесіктің есігін жап, карабинді бекіт.** Содан кейін машинистке дайын екеніңді хабарла.",
+    "hazards": [
+      [
+        [
+          85.55,
+          12.7,
+          11.2,
+          24.51
+        ],
+        "Аспа бесіктің есігі ашық."
+      ],
+      [
+        [
+          74.93,
+          21.48,
+          3.78,
+          18.36
+        ],
+        "Сақтандырғыш белбеудің карабині бекітілмеген."
+      ],
+      [
+        [
+          13.28,
+          75.78,
+          20.77,
+          19.53
+        ],
+        "Көтергіштің бір тіреуі төсемге тимей тұр."
+      ],
+      [
+        [
+          81.77,
+          52.15,
+          11.78,
+          39.06
+        ],
+        "Жұмыс аймағына бөгде адам кірген."
+      ]
+    ]
+  },
+  {
+    "icon": "🏗️",
+    "title": "Тіреуді кранмен көтеру",
+    "image": "montazher-4-crane.webp",
+    "summary": "**Найзағай кезінде жұмысты тоқтат.** Тіреуді көтерер алдында строптың жарамдылығын тексер.\n\n**Көтеріліп тұрған тіреудің астында және оны түсіретін қазаншұңқырда адам болмауы керек.** Көтеру аймағына бөгде адамдарды кіргізбе.",
+    "hazards": [
+      [
+        [
+          2.47,
+          45.9,
+          24.61,
+          50.78
+        ],
+        "Бөгде адам көтеру аймағына кіріп барады."
+      ],
+      [
+        [
+          45.25,
+          16.41,
+          10.87,
+          36.62
+        ],
+        "Жүк көтеретін строптың талшықтары жыртылған."
+      ],
+      [
+        [
+          55.53,
+          45.61,
+          8.4,
+          28.61
+        ],
+        "Жұмыскер көтеріліп тұрған тіреудің астында тұр."
+      ],
+      [
+        [
+          80.21,
+          73.83,
+          9.64,
+          16.89
+        ],
+        "Тіреу қозғалып жатқанда жұмыскер қазаншұңқырда тұр."
+      ],
+      [
+        [
+          81.77,
+          5.37,
+          12.11,
+          24.71
+        ],
+        "Найзағай кезінде көтеру жұмысы жүріп жатыр."
+      ]
+    ]
+  }
+];
+const key='qauipti-montazher-v3';
+const freshRun=new URLSearchParams(location.search).get('start')==='new';
+let progress={level:0,shared:false,name:''};
+try {const saved=freshRun?null:JSON.parse(localStorage.getItem(key));if(Number.isInteger(saved?.level)&&saved.level>=0&&saved.level<=5)progress=saved;} catch {}
+let clock;
+progress.hints ??= {};
+try {
+ const previous=freshRun?null:JSON.parse(localStorage.getItem('qauipti-montazher-v2'));
+ if(previous?.shared)progress.shared=true;
+ el('startName').value=progress.name||previous?.name||'';
+} catch {}
+const poleInstruction='Тіреулер мен сүйеніштерді орнату және ауыстыру жөніндегі нұсқаулық';
+const instructions=['Жер қазу жұмыстары жөніндегі нұсқаулық','№3 «Биіктегі жұмыс» нұсқаулығы','№10 «Автомұнарада жұмыс істеу» нұсқаулығы',poleInstruction,poleInstruction];
+function updateScore(extra=0){
+ const earned=levels.slice(0,progress.level).reduce((sum,level)=>sum+level.hazards.length,0)+(progress.level===5?1:0)+extra;
+ const score=Math.max(0,earned-Object.values(progress.hints).filter(Boolean).length);
+ el('score').textContent=score+' / 15 ұпай';
+ el('bar').setAttribute('aria-valuenow',score);
+ el('fill').style.width=100*score/15+'%';
+}
+function writeParagraphs(target, text){
+ target.replaceChildren();
+ for(const paragraph of text.split('\n\n')){
+  const line=document.createElement('p');
+  paragraph.split('**').forEach((part,index)=>{
+   if(index%2===0){line.append(part);return;}
+   const bold=document.createElement('strong');
+   bold.textContent=part;line.append(bold);
+  });
+  target.append(line);
+ }
+}
+function cheer(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ el('routeMascot').animate?.([{translate:'0 0'},{translate:'0 -11px'},{translate:'0 0'}],{duration:360,easing:'ease-out'});
+}
+const hazardActions=[
+ ['Жұмысқа кіріспес бұрын нұсқаулықпен таныс.','Арнаулы жұмыс киімін ки.'],
+ ['Жұмысқа кіріспес бұрын сатының жарамдылығын тексер.','Каскаңды ки.','Құралды белдікке бекітілген сөмкеге сал.'],
+ ['Көтерілмес бұрын аспа бесіктің есігін жап.','Карабинді бекіт.','Көтергіш тіреулерінің дұрыс орнатылғанын тексер.','Жұмыс аймағына бөгде адамды кіргізбе.'],
+ ['Көтеру аймағына бөгде адамды кіргізбе.','Зақымдалған стропты қолданба.','Көтеріліп тұрған тіреудің астына кірме.','Тіреуді түсірген кезде қазаншұңқырда тұрма.','Найзағай кезінде жұмысты тоқтат.']
+];
+function showReview(title,text){
+ const findings=el('findings');
+ findings.replaceChildren();
+ const level=progress.level;
+ const hazards=levels[level]?.hazards;
+ el('reviewFindings').hidden=!hazards;
+ hazards?.forEach(([,note],index)=>{
+  const row=document.createElement('li');
+  const action=document.createElement('strong');
+  action.textContent=hazardActions[level][index];
+  row.append(note,action);findings.append(row);
+ });
+ el('reviewTitle').textContent=title;
+ writeParagraphs(el('reviewText'),text);
+ el('instructionLabel').textContent=instructions[progress.level]+' · Сілтеме кейін қосылады.';
+ el('next').textContent=progress.level===4?'Сертификатты алу →':(progress.level+2)+'-деңгейге өту →';
+ el('review').showModal();
+}
+el('review').addEventListener('cancel',event=>event.preventDefault());
+const save=()=>{if(freshRun)return;try{localStorage.setItem(key,JSON.stringify(progress));}catch{}};
+function feedback(message,good){el('reaction').hidden=!message;el('status').textContent=message;el('status').className='status '+(good?'good':'oops');}
+function render(startNow=false){
+ clearInterval(clock);
+ const level=progress.level;
+ const ready=Boolean(progress.name);
+ el('master').hidden=!ready;
+ updateScore();
+ el('welcome').hidden=ready;
+ document.querySelector('main').dataset.screen=!ready?'welcome':level===5?'final':'playing';
+ el('hint').hidden=true;
+ el('hint').disabled=false;
+ el('map').hidden=!ready;
+ el('mascotRoute').hidden=!ready||level===5;
+ el('routeMascot').style.setProperty('--mascot-position',(10+20*Math.min(level,4))+'%');
+ el('beginLevel').hidden=true;
+ el('meter').hidden=true;
+ el('retry').hidden=true;
+ el('map').replaceChildren(...[...levels.map(level=>level.icon),'🏆'].map((icon,index)=>{
+  const item=document.createElement('li');
+  item.textContent=index<level?'✓ '+(index+1):icon+' '+(index+1);
+  if(index<level)item.className='done';
+  if(index===level)item.setAttribute('aria-current','step');
+  return item;
+ }));
+ el('play').hidden=!ready||level===5;el('certificate').hidden=!ready||level!==5;
+ el('scene').replaceChildren();el('choices').replaceChildren();feedback('',true);
+ if(!ready)return;
+ if(level===5){el('name').value=progress.name;el('awardName').textContent=progress.name;el('finalScore').textContent=el('score').textContent;return;}
+ if(level===4){renderDecision();return;}
+ const data=levels[level];
+ el('title').textContent=data.title;
+ writeParagraphs(el('prompt'),'Суреттен **'+data.hazards.length+' қауіпті** тауып, сол жерлерді бас.\n\nСаған **30 секунд** беріледі.');
+ if(!startNow){el('beginLevel').hidden=false;return;}
+ const img=new Image();
+ img.alt=data.title;
+ const zones=[];
+ let found=0, finished=false, deadline;
+ const update=()=>{
+  if(finished)return;
+  const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  el('timer').textContent='Уақыт  00:'+String(seconds).padStart(2,'0');
+  if(seconds===0){
+   finished=true;clearInterval(clock);el('hint').hidden=true;
+   zones.forEach(btn=>btn.disabled=true);
+   feedback('Уақыт аяқталды! Осы деңгейді қайта ойнап көріңіз.',false);
+   el('retry').hidden=false;
+  }
+ };
+ el('count').textContent='Табылды  0 / '+data.hazards.length;
+ el('timer').textContent='Уақыт  00:30';
+ el('meter').hidden=false;
+ img.onclick=()=>{if(!finished&&deadline){update();if(!finished)feedback('Ой! Басқа жерді қарап көріңіз.',false);}};
+ img.onload=()=>{
+  deadline=Date.now()+30000;
+  zones.forEach(btn=>btn.disabled=false);
+  el('hint').hidden=false;
+  el('hint').onclick=()=>{
+   update();if(finished)return;
+   const savedIndex=progress.hints[level];
+   const targetIndex=savedIndex?savedIndex-1:zones.findIndex(btn=>!btn.disabled);
+   if(!savedIndex){progress.hints[level]=targetIndex+1;save();updateScore(found);}
+   zones[targetIndex].classList.add('hinted');el('hint').disabled=true;
+   feedback('Мына тұсты мұқият қара.',true);
+  };
+  if(progress.hints[level])el('hint').onclick();
+  clock=setInterval(update,200);
+ };
+ img.onerror=()=>{feedback('Сурет ашылмады. Қайта көріңіз.',false);el('retry').hidden=false;};
+ el('scene').append(img);
+ data.hazards.forEach(([box,note],i)=>{
+  const zone=document.createElement('button');
+  zone.type='button';zone.disabled=true;
+  zone.setAttribute('aria-label','Суреттегі '+(i+1)+'-аймақ');
+  const [x,y,w,h]=box;
+  Object.assign(zone.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+  zone.onclick=()=>{
+   update();
+   if(finished||zone.disabled)return;
+   zone.classList.add('hit');zone.disabled=true;
+   found++;updateScore(found);cheer();
+   el('count').textContent='Табылды  '+found+' / '+data.hazards.length;
+   feedback('Дәл таптың! '+note,true);
+   if(found===data.hazards.length){
+    finished=true;clearInterval(clock);el('hint').hidden=true;
+    showReview('Жарайсың! '+['Екі','Үш','Төрт','Бес'][level]+' бұзушылықты да таптың.',data.summary);
+   }
+  };
+  zones.push(zone);el('scene').append(zone);
+ });
+ img.src=data.image??('montazher-'+(level+1)+'.webp');
+}
+function renderDecision(){
+ el('title').textContent='🧭 5-деңгей. Шешім қабылдаңыз';
+ writeParagraphs(el('prompt'),'Кран байланыс тіреуін көтеріп жатыр. Әріптесің көтеріліп тұрған тіреудің астына кіріп кетті.\n\n**Не істейсің?**');
+ const img=new Image();img.src='montazher-5.webp';img.alt='Көтеріліп тұрған тіреудің астындағы жұмыскер';el('scene').append(img);
+ el('hint').hidden=false;
+ const decisionHint=()=>{
+  if(!progress.hints[4]){progress.hints[4]=1;save();updateScore();}
+  el('hint').disabled=true;
+  feedback('Көтеруді тоқтататын әрі сені қауіпті аймаққа кіргізбейтін әрекетті таңда.',true);
+ };
+ el('hint').onclick=decisionHint;
+ if(progress.hints[4])decisionHint();
+ const answers=['Әріптесіме ескертіп, жұмысты жалғастырамын.','Көтеруді дереу тоқтатуға белгі беремін, әріптесіме қауіпті аймақтан шығуын ескертемін және жауапты адамға хабарлаймын.','Тіреудің астына кіріп, әріптесімді шығарып аламын.'];
+ answers.forEach((answer,index)=>{
+  const button=document.createElement('button');button.className='choice secondary';button.textContent=answer;
+  button.onclick=()=>{
+   if(index!==1){feedback('Ой! Әріптесіңіз әлі қауіпте. Басқа шешім таңдап көріңіз.',false);return;}
+   el('hint').hidden=true;updateScore(1);cheer();
+   el('choices').querySelectorAll('button').forEach(option=>option.disabled=true);
+   showReview('Жарайсың! Дұрыс шешім қабылдадың.','**Көтеріліп тұрған тіреудің астында тұруға болмайды.** Қауіпті жағдай туындағанда жұмысты дереу тоқтатып, жауапты адамға хабарла.\n\n**Бес деңгейді де аяқтадың!**');
+  };
+  el('choices').append(button);
+ });
+}
+el('beginLevel').onclick=()=>render(true);
+el('retry').onclick=()=>render();
+el('startForm').onsubmit=event=>{
+ event.preventDefault();
+ const name=el('startName').value.trim();
+ if(!name)return;
+ if(progress.name!==name){progress.level=0;progress.hints={};}
+ progress.name=name;save();render();el('title').focus();
+};
+el('next').onclick=()=>{if(!el('review').open||progress.level>=5)return;el('review').close();progress.level++;save();render();if(progress.level<5)el('title').focus();else el('name').focus();};
+el('name').oninput=()=>{progress.name=el('name').value.trim()||progress.name;el('awardName').textContent=progress.name;save();};
+
+const shareUrl=new URL('./',location.href).href;
+function shared(message){progress.shared=true;save();el('shareStatus').textContent=message;}
+async function copy(){
+ try {await navigator.clipboard.writeText(shareUrl);shared('Сілтеме көшірілді!');}
+ catch {el('shareStatus').textContent='Сілтемені қолмен көшіріңіз: '+shareUrl;}
+}
+el('share').onclick=async()=>{
+ if(!navigator.share){await copy();return;}
+ try {await navigator.share({title:'Қауіпті байқа · Монтажшы жолы',url:shareUrl});shared('Бөліскеніңізге рақмет!');}
+ catch(error){if(error.name!=='AbortError')await copy();}
+};
+render();
+</script>
+<script src="certificate.js?v=approved-blue"></script>
